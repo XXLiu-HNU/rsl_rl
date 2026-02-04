@@ -1,0 +1,23 @@
+# config/mappo_config.yaml
+algorithm:
+  class_name: MAPPO  # 关键：指定使用MAPPO
+  num_agents: 4  # 智能体数量
+  centralized_critic: true
+  # PPO标准参数
+  num_learning_epochs: 5
+  num_mini_batches: 4
+  clip_param: 0.2
+  gamma: 0.99
+  lam: 0.95
+  value_loss_coef: 1.0
+  entropy_coef: 0.01
+  learning_rate: 3.0e-4
+  max_grad_norm: 1.0
+
+policy:
+  class_name: ActorCritic  # 或自定义的多智能体Actor-Critic
+  # 其他策略参数...
+
+num_steps_per_env: 24
+save_interval: 50
+empirical_normalization: false

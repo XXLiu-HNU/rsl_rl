@@ -17,26 +17,21 @@ Please keep the lists sorted alphabetically.
 
 ---
 
-* Clemens Schwarke
 * Mayank Mittal
+* Clemens Schwarke
 
 ## Authors
 
-* Clemens Schwarke
 * David Hoeller
-* Mayank Mittal
 * Nikita Rudin
 
 ## Contributors
 
-* Bikram Pandit
 * Eric Vollenweider
 * Fabian Jenelten
 * Lorenzo Terenzi
 * Marko Bjelonic
 * Matthijs van der Boon
-* Özhan Özen
 * Pascal Roth
-* Shaoshu Su
 * Zhang Chong
 * Ziqi Fan

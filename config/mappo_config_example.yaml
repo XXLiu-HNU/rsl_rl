@@ -1,0 +1,48 @@
+# MAPPO Configuration Example
+# This configuration can be used with the OnPolicyRunner without modification
+
+algorithm:
+  class_name: MAPPO  # Use MAPPO algorithm
+  
+  # Multi-agent specific parameters
+  num_agents: 4  # Number of agents in the environment
+  centralized_critic: true  # Use centralized critic (recommended for MAPPO)
+  share_actor: true  # All agents share the same actor network
+  
+  # Standard PPO parameters
+  num_learning_epochs: 5
+  num_mini_batches: 4
+  clip_param: 0.2
+  gamma: 0.99
+  lam: 0.95
+  value_loss_coef: 1.0
+  entropy_coef: 0.01
+  learning_rate: 3.0e-4
+  max_grad_norm: 1.0
+  use_clipped_value_loss: true
+  schedule: "adaptive"
+  desired_kl: 0.01
+  normalize_advantage_per_mini_batch: false
+  
+  # Optional: RND for curiosity-driven exploration
+  # rnd_cfg:
+  #   num_states: 48
+  #   learning_rate: 1.0e-3
+  #   weight: 0.1
+
+policy:
+  class_name: ActorCritic  # Or use a custom multi-agent actor-critic
+  
+  # Network architecture
+  init_noise_std: 1.0
+  actor_hidden_dims: [256, 256, 256]
+  critic_hidden_dims: [256, 256, 256]
+  activation: "elu"
+
+# Training parameters
+num_steps_per_env: 24  # Rollout length per environment
+save_interval: 50  # Save model every N iterations
+empirical_normalization: false  # Use running mean/std normalization
+
+# Logging
+logger: "tensorboard"  # Options: "tensorboard", "wandb", "neptune"
